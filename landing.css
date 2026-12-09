@@ -245,9 +245,11 @@ h2 { margin: 0 0 14px; color: var(--text); font-size: clamp(34px, 4.4vw, 52px); 
   .trio img { width: min(29vw, 220px); }
   .hero-copy { margin: 0 auto; }
   .lead { margin-left: auto; margin-right: auto; }
-  .cta-row { justify-content: center; }
-  /* Phones and tablets open the App Store from the badge; the code is for a computer screen. */
-  .qr { display: none; }
+  /* Both store badges stay on one row at the hero's 56px, shrinking together on a narrow phone.
+     Their widths together are 356/56 of their height; 52px is the page padding and the gap. */
+  .cta-row, .final .badges { flex-wrap: nowrap; gap: 12px; justify-content: center; }
+  .store-badge img, .final .store-badge img { height: min(56px, calc((100vw - 52px) * 56 / 356)); }
+  .final .qr img { width: 200px; height: 200px; padding: 18px; }
   .phone { width: 220px; border-radius: 44px; padding: 7px; }
   .phone img { border-radius: 37px; }
   .phone::before { top: 17px; width: 64px; height: 20px; margin-left: -32px; }
